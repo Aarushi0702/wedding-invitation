@@ -191,7 +191,8 @@
     const stack = $("#stack");
     let shown = 0;
     const drop = () => {
-      if (shown === photos.length) { stack.replaceChildren(); shown = 0; }
+      if (shown === photos.length) shown = 0; // start again, on top of the pile
+      while (stack.children.length > 7) stack.firstChild.remove();
       const card = make("figure");
       card.style.setProperty("--tilt", `${[-3, 4, -5, 2, 6, -2][shown % 6]}deg`);
       card.append(photos[shown]());
@@ -199,7 +200,11 @@
       $("#counter").textContent = `${String(++shown).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
     };
     drop();
-    stack.onclick = drop;
+    stack.onclick = $("#photo-next").onclick = drop;
+    const seen = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { stack.classList.add("seen"); seen.disconnect(); }
+    }, { threshold: 0.35 });
+    seen.observe(stack);
   })();
 
   // ---- Book of functions ----
@@ -214,20 +219,12 @@
     const box = make("div", "drawn"); box.innerHTML = Art.eventArt(e.id); return box;
   });
   let current = -1; // -1 is the closed cover
-  async function show(n) {
-    const forward = n > current;
-    current = Math.max(-1, Math.min(W.events.length - 1, n));
-    const open = current >= 0;
-    $("#cover").hidden = open; $("#spread").hidden = !open;
-    $("#book").classList.toggle("is-open", open);
-    $("#prev").disabled = !open;
-    $("#next").disabled = current === W.events.length - 1;
-    $("#page").textContent = open ? `${String(current + 1).padStart(2, "0")} / ${String(W.events.length).padStart(2, "0")}` : "";
-    if (!open) return;
+  let turning = false;
+  const book = $("#book"), cover = $("#cover"), spread = $("#spread");
 
-    const e = W.events[current], index = current;
+  async function pagesFor(index) {
+    const e = W.events[index];
     const picture = await art[index];
-    if (index !== current) return;
     const left = make("div", "leaf-page left");
     const photo = make("div", "photo"); photo.append(picture);
     left.append(make("p", "caps", `Event · ${String(index + 1).padStart(2, "0")}`), photo, make("p", "italic", e.blurb));
@@ -240,11 +237,82 @@
     right.append(make("h3", "", e.name), make("p", "when", e.date), make("p", "", `🕒 ${e.time}`), make("p", "", `📍 ${e.where}`));
     if (e.dress) right.append(make("p", "italic", `Dress code: ${e.dress}`));
     right.append(directions, add, close);
-    const spread = $("#spread");
-    spread.replaceChildren(left, right);
-    spread.className = "";
-    void spread.offsetWidth; // restart the page-turn animation
-    spread.className = forward ? "turning" : "turning back";
+    return [left, right];
+  }
+
+  // A still copy of an element, laid exactly over where it is now.
+  function copyOf(el) {
+    const copy = el.cloneNode(true);
+    copy.classList.add("ghost-page");
+    Object.assign(copy.style, { left: `${el.offsetLeft}px`, top: `${el.offsetTop}px`, width: `${el.offsetWidth}px`, height: `${el.offsetHeight}px`, minHeight: "0" });
+    return copy;
+  }
+  const timing = { duration: 1400, easing: "cubic-bezier(.45,.05,.35,1)", fill: "both" };
+
+  // The whole cover or page swings on the left-hand spine.
+  async function swing(from, to, forward) {
+    const moving = forward ? from : to, still = forward ? to : from;
+    still.style.zIndex = 1;
+    moving.style.zIndex = 2;
+    moving.style.transformOrigin = "left center";
+    const flat = { transform: "rotateY(0deg)", filter: "brightness(1)", opacity: 1 };
+    const lifted = { transform: "rotateY(-105deg)", filter: "brightness(.75)", opacity: 0 };
+    const middle = { opacity: 1, offset: forward ? .7 : .3 };
+    const anim = moving.animate(forward ? [flat, middle, lifted] : [lifted, middle, flat], timing);
+    await anim.finished;
+    anim.cancel();
+    moving.style.zIndex = still.style.zIndex = moving.style.transformOrigin = "";
+  }
+
+  // Two-page view: one sheet turns over the centre spine, like a real book.
+  async function flip(oldLeft, oldRight, forward) {
+    const [newLeft, newRight] = spread.children;
+    const front = forward ? oldRight : oldLeft;
+    const back = copyOf(forward ? newLeft : newRight);
+    const hold = forward ? oldLeft : oldRight; // stays until the sheet lands on it
+    const sheet = make("div", "sheet");
+    Object.assign(sheet.style, { left: front.style.left, top: front.style.top, width: front.style.width, height: front.style.height,
+      transformOrigin: forward ? "left center" : "right center" });
+    [front, back].forEach(page => { page.classList.remove("ghost-page"); page.removeAttribute("style"); });
+    back.classList.add("back-face");
+    sheet.append(front, back);
+    hold.style.zIndex = 2;
+    book.append(hold, sheet);
+    await sheet.animate([{ transform: "rotateY(0deg)" }, { transform: `rotateY(${forward ? -180 : 180}deg)` }], timing).finished;
+    sheet.remove();
+    hold.remove();
+  }
+
+  async function show(n) {
+    const target = Math.max(-1, Math.min(W.events.length - 1, n));
+    if (turning || target === current) return;
+    turning = true;
+    const forward = target > current, wasOpen = current >= 0, open = target >= 0;
+    const pages = open ? await pagesFor(target) : null;
+    const wide = matchMedia("(min-width: 760px)").matches;
+    const realFlip = wasOpen && open && wide;
+    const oldFace = wasOpen ? spread : cover;
+    const before = realFlip ? [...spread.children].map(copyOf) : copyOf(oldFace);
+
+    current = target;
+    cover.hidden = open; spread.hidden = !open;
+    book.classList.toggle("is-open", open);
+    if (open) spread.replaceChildren(...pages);
+    $("#prev").disabled = !open;
+    $("#next").disabled = current === W.events.length - 1;
+    $("#page").textContent = open ? `${String(current + 1).padStart(2, "0")} / ${String(W.events.length).padStart(2, "0")}` : "";
+
+    try {
+      if (calm) return;
+      if (realFlip) await flip(before[0], before[1], forward);
+      else {
+        book.append(before);
+        await swing(before, open ? spread : cover, forward);
+        before.remove();
+      }
+    } finally {
+      turning = false;
+    }
   }
   $("#cover").onclick = () => show(0);
   $("#prev").onclick = () => show(current - 1);
