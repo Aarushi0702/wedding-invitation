@@ -1,8 +1,8 @@
 {
   "bride": "Ananya",
   "groom": "Arjun",
-  "brideParents": "Daughter of Mrs. Sunita & Mr. Rajesh Sharma",
-  "groomParents": "Son of Mrs. Kavita & Mr. Vikram Mehta",
+  "brideParents": "Mr. Rajesh Sharma & Mrs. Sunita Sharma",
+  "groomParents": "Mr. Vikram Mehta & Mrs. Kavita Mehta",
   "date": "2027-02-14T19:00:00+05:30",
   "city": "Jaipur, Rajasthan",
   "hashtag": "#AnanyaWedsArjun",
@@ -10,42 +10,42 @@
     {
       "id": "mehendi",
       "name": "Mehendi",
-      "icon": "🌿",
-      "when": "12 February 2027 · 11:00 AM",
-      "where": "Sharma Residence",
-      "dress": "Shades of green"
+      "date": "Fri, 12 Feb 2027",
+      "time": "11:00 AM onwards",
+      "start": "2027-02-12T11:00:00+05:30",
+      "where": "Sharma Residence, Jaipur",
+      "dress": "Shades of green",
+      "blurb": "Henna, music and happy chatter as love gets written on our hands."
     },
     {
       "id": "haldi",
       "name": "Haldi",
-      "icon": "🌼",
-      "when": "13 February 2027 · 10:00 AM",
-      "where": "Courtyard Lawn",
-      "dress": "Yellow"
+      "date": "Sat, 13 Feb 2027",
+      "time": "10:00 AM onwards",
+      "start": "2027-02-13T10:00:00+05:30",
+      "where": "Courtyard Lawn, Royal Heritage Palace",
+      "dress": "Yellow",
+      "blurb": "Turmeric, marigolds and laughter: a golden morning to bless the couple."
     },
     {
-      "id": "sangeet",
-      "name": "Sangeet",
-      "icon": "🎶",
-      "when": "13 February 2027 · 7:00 PM",
-      "where": "The Grand Ballroom",
-      "dress": "Indo-western glam"
+      "id": "engagement",
+      "name": "Engagement",
+      "date": "Sat, 13 Feb 2027",
+      "time": "1:00 PM onwards",
+      "start": "2027-02-13T13:00:00+05:30",
+      "where": "Darbar Hall, Royal Heritage Palace",
+      "dress": "Pastels",
+      "blurb": "Two rings, one promise, and everyone we love to witness it."
     },
     {
-      "id": "wedding",
-      "name": "Wedding",
-      "icon": "🔥",
-      "when": "14 February 2027 · 7:00 PM",
-      "where": "Royal Heritage Palace",
-      "dress": "Traditional"
-    },
-    {
-      "id": "reception",
-      "name": "Reception",
-      "icon": "✨",
-      "when": "15 February 2027 · 8:00 PM",
-      "where": "Royal Heritage Palace",
-      "dress": "Formal"
+      "id": "sagan",
+      "name": "Sagan & Cocktail Party",
+      "date": "Sat, 13 Feb 2027",
+      "time": "7:00 PM onwards",
+      "start": "2027-02-13T19:00:00+05:30",
+      "where": "The Grand Ballroom, Royal Heritage Palace",
+      "dress": "Indo-western glam",
+      "blurb": "Blessings first, then a sparkling evening of toasts and dancing."
     }
   ],
   "venue": {
@@ -53,5 +53,6 @@
     "address": "Amer Road, Jaipur, Rajasthan",
     "mapQuery": "Amer Road, Jaipur"
   },
-  "rsvpWhatsApp": ""
+  "groomFull": "Arjun Mehta",
+  "brideFull": "Ananya Sharma"
 }

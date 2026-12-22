@@ -4,107 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Wedding Invitation · Shubh Aarambh</title>
+<title>Wedding Invitation · Shubh Vivah</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="locked">
 
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <symbol id="mandala" viewBox="-100 -100 200 200">
-    <g fill="none" stroke="currentColor" stroke-width=".8">
-      <circle r="18"/><circle r="46"/><circle r="52" stroke-dasharray="1 5"/><circle r="86"/>
-      <g id="p"><path d="M0-18C12-28 10-40 0-46C-10-40-12-28 0-18Z"/><path d="M0-52C20-62 18-78 0-86C-18-78-20-62 0-52Z"/><circle cy="-93" r="3"/></g>
-      <use href="#p" transform="rotate(30)"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(90)"/>
-      <use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(150)"/><use href="#p" transform="rotate(180)"/>
-      <use href="#p" transform="rotate(210)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(270)"/>
-      <use href="#p" transform="rotate(300)"/><use href="#p" transform="rotate(330)"/>
-    </g>
-  </symbol>
-</svg>
-
-<div id="doors">
-  <div class="door left"></div><div class="door right"></div>
-  <button id="open" type="button">
-    <svg><use href="#mandala"/></svg>
-    <span class="seal"><b data-f="initials"></b><small>Tap to open</small></span>
-  </button>
+<!-- 1. Sealed envelope -->
+<div id="envelope">
+  <div class="card">
+    <div class="flap bottom"></div><div class="flap left"></div><div class="flap right"></div><div class="flap top"></div><div class="folds" data-art="folds"></div>
+    <div class="floral l" data-art="floralPanel"></div><div class="floral r" data-art="floralPanel"></div>
+    <p class="tap">tap to reveal<i class="rule"></i></p>
+    <button id="open" type="button" aria-label="Open the invitation"></button>
+    <div class="blessing" lang="sa">
+      <i class="rule"></i>
+      <h2>शुभ विवाह</h2>
+      <p>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+      <i class="rule"></i>
+    </div>
+  </div>
 </div>
+
 <div id="petals" aria-hidden="true"></div>
-<button id="music" type="button" hidden aria-label="Play or pause music">♫</button>
+<canvas id="burst" aria-hidden="true"></canvas>
+<button id="music" type="button" hidden aria-label="Play or pause music"><i></i><i></i><i></i><i></i></button>
 
 <main>
-  <section class="hero">
-    <svg class="spin top" aria-hidden="true"><use href="#mandala"/></svg>
-    <p class="mantra" lang="sa">॥ श्री गणेशाय नमः ॥</p>
-    <p class="kicker">Shubh Aarambh</p>
-    <p class="sub">Together with our families, we invite you to celebrate the wedding of</p>
-    <h1><span data-f="bride"></span><em>&amp;</em><span data-f="groom"></span></h1>
-    <p class="date" data-f="dateText"></p>
-    <p class="city" data-f="city"></p>
-    <svg class="spin bottom" aria-hidden="true"><use href="#mandala"/></svg>
+  <!-- 2. Mandap scene with doves -->
+  <section id="hero">
+    <div class="land" data-art="landscape"></div>
+    <div class="hang l" data-art="corner"></div><div class="hang r" data-art="corner"></div>
+    <div class="lamp l" data-art="lantern"></div><div class="lamp r" data-art="lantern"></div>
+    <div id="doves" aria-hidden="true"></div>
+    <header>
+      <div class="ganesh" data-art="ganesha"></div>
+      <p class="caps">The wedding invitation of</p>
+      <h1><span data-f="groomFull"></span><em>&amp;</em><span data-f="brideFull"></span></h1>
+    </header>
+    <div class="stage"><div id="mandap" data-art="mandap"></div><img class="custom" data-photo="scene" alt="" hidden></div>
+    <p class="scroll-cue">SCROLL<b>⌄</b></p>
+    <div class="torn bottom"></div>
   </section>
 
-  <section class="reveal">
-    <p class="shloka" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-    <h2>The Couple</h2>
-    <img class="portrait" data-photo="couple" alt="The couple" hidden>
-    <div class="couple">
-      <article class="arch"><img data-photo="bride" alt="The bride" hidden><h3 data-f="bride"></h3><p data-f="brideParents"></p></article>
-      <span class="weds">weds</span>
-      <article class="arch"><img data-photo="groom" alt="The groom" hidden><h3 data-f="groom"></h3><p data-f="groomParents"></p></article>
+  <!-- 3. Royal scroll -->
+  <section class="damask" id="letter">
+    <div class="royal">
+      <div class="rod"></div>
+      <div class="paper"><div class="ink">
+        <div class="ganesh big" data-art="ganesha"></div>
+        <p class="shloka" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+        <p class="parents" data-f="groomParents"></p>
+        <p class="italic">Cordially request the honour of your presence at the wedding celebration of our beloved son</p>
+        <h3 data-f="groomFull"></h3><p class="script and">and</p><h3 data-f="brideFull"></h3>
+        <p class="serif">Daughter of</p>
+        <p class="parents" data-f="brideParents"></p>
+        <p class="italic" data-f="dateText"></p>
+        <p class="serif" data-f="venueLine"></p>
+      </div></div>
+      <div class="rod low"></div>
     </div>
   </section>
 
-  <section class="dark reveal">
-    <h2>Save the Date</h2>
-    <div id="count">
-      <div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div>
-      <div><b id="m">0</b><span>Minutes</span></div><div><b id="s">0</b><span>Seconds</span></div>
+  <!-- 4. Meet the couple -->
+  <section class="damask" id="couple">
+    <div class="hang l" data-art="corner"></div><div class="hang r" data-art="corner"></div>
+    <div class="title reveal">
+      <p class="script">Getting to Know Us</p><h2>Meet The Couple</h2>
+      <p>Two hearts, one beautiful journey together.</p><p class="tag" data-f="hashtag"></p>
     </div>
-    <p id="married" hidden>We are married! Thank you for your blessings.</p>
-    <a class="btn" id="calendar" download="wedding.ics">Add to calendar</a>
+    <div class="pair">
+      <article class="reveal">
+        <div class="frame"><div class="pic" data-portrait="groom"></div><div class="ring" data-art="frame"></div></div>
+        <p class="caps gold">The Groom</p><h3 data-f="groomFull"></h3><p>Son of <span data-f="groomParents"></span></p>
+      </article>
+      <span class="bloom">✿</span>
+      <article class="reveal">
+        <div class="frame"><div class="pic" data-portrait="bride"></div><div class="ring" data-art="frame"></div></div>
+        <p class="caps gold">The Bride</p><h3 data-f="brideFull"></h3><p>Daughter of <span data-f="brideParents"></span></p>
+      </article>
+    </div>
   </section>
 
-  <section class="reveal">
-    <h2>Celebrations</h2>
-    <ol id="events"></ol>
+  <!-- 5. Save the date -->
+  <section class="handmade" id="save">
+    <div class="torn top"></div>
+    <div class="title light reveal">
+      <p class="script">A Little Surprise</p><h2>Save The Date</h2>
+      <p>Behind this seal lies a date that will begin our forever. Tap or pull the seal to discover our special day.</p>
+    </div>
+    <div id="vault" class="reveal">
+      <div class="shut">
+        <span class="cord"></span>
+        <button id="pull" type="button">❀<b>PULL</b>❀</button>
+        <p class="caps gold">Tap to reveal ↓</p>
+      </div>
+      <div class="open" hidden>
+        <p class="party">🎉</p><p class="caps">We're getting married</p>
+        <p class="bigdate" data-f="shortDate"></p><p data-f="time"></p>
+        <div id="count">
+          <div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div>
+          <div><b id="m">0</b><span>Minutes</span></div><div><b id="s">0</b><span>Seconds</span></div>
+        </div>
+        <p id="married" hidden>We are married! Thank you for your blessings.</p>
+      </div>
+    </div>
+    <div class="torn bottom"></div>
   </section>
 
-  <section class="reveal" id="gallery" hidden>
-    <h2>Moments</h2>
-    <div id="photos"></div>
+  <!-- 6. Photo stack -->
+  <section class="damask" id="memories">
+    <div class="title reveal">
+      <p class="script">Captured Moments</p><h2>Photo Memories</h2>
+      <p>Every smile, every laugh, every stolen glance, captured forever. Tap the photo.</p>
+    </div>
+    <div class="album">
+      <div class="lights a"></div><div class="lights b"></div>
+      <button id="stack" type="button" aria-label="Show the next photo"></button>
+    </div>
+    <p id="counter"></p>
   </section>
 
-  <section class="reveal">
-    <h2>The Venue</h2>
-    <h3 data-f="venueName"></h3>
-    <p data-f="venueAddress"></p>
-    <iframe id="map" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <a class="btn" id="directions" target="_blank" rel="noopener">Get directions</a>
+  <!-- 7. Book of functions -->
+  <section class="damask" id="functions">
+    <div class="title reveal"><p class="script">Join The Festivities</p><h2>Wedding Functions</h2></div>
+    <div id="book">
+      <button id="cover" type="button">
+        <span class="ganesh" data-art="ganesha"></span>
+        <span class="cover-title">Wedding Functions</span><span>We would love to see you at each one.</span>
+        <span id="index"></span>
+        <span class="hint">● Tap the cover to open</span>
+      </button>
+      <div id="spread" hidden></div>
+    </div>
+    <nav id="pager"><button type="button" id="prev" aria-label="Previous page">‹</button><span id="page"></span><button type="button" id="next" aria-label="Next page">›</button></nav>
   </section>
 
-  <section class="dark reveal">
-    <h2>RSVP</h2>
-    <p>Kindly let us know if you can join us.</p>
-    <form id="rsvp">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Number of guests<input name="guests" type="number" min="1" max="20" value="1" required></label>
-      <label>Will you attend?<select name="attending"><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
-      <label>Wishes for the couple<textarea name="note" rows="3"></textarea></label>
-      <button class="btn" type="submit">Send on WhatsApp</button>
-    </form>
+  <!-- 8. Venue -->
+  <section class="damask" id="venue">
+    <div class="title reveal"><p class="script">With Love</p><h2>Please Join Us</h2><p>Your presence and blessings will make our celebration complete.</p></div>
+    <div class="venue-card reveal">
+      <p class="pin">📍</p><h3 data-f="venueName"></h3><p data-f="venueAddress"></p>
+      <p class="caps gold" data-f="dateText"></p>
+      <iframe id="map" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="btn" id="directions" target="_blank" rel="noopener">Get Directions ›</a>
+      <a class="btn ghost" id="calendar" download="wedding.ics">Add to Calendar ›</a>
+    </div>
   </section>
 
-  <footer>
-    <svg class="spin" aria-hidden="true"><use href="#mandala"/></svg>
-    <p class="script">We look forward to celebrating with you</p>
-    <p data-f="hashtag"></p>
+  <!-- 9. Thank you -->
+  <footer class="damask">
+    <p class="quote reveal">“Two souls, one heart, one beautiful journey.”</p>
+    <div id="monogram" class="reveal"></div>
+    <h3 data-f="names"></h3>
+    <p class="thanks">“Thank You for Being Part of Our Celebration”</p>
+    <p data-f="shortDate"></p><p data-f="venueLine"></p>
   </footer>
 </main>
 
-<noscript><style>#doors{display:none}body.locked{overflow:auto}.reveal{opacity:1;transform:none}</style></noscript>
+<noscript><style>#envelope,main{display:none}body::after{content:"Please turn on JavaScript to see this invitation."}</style></noscript>
+<script src="assets/art.js"></script>
 <script src="assets/script.js"></script>
 </body>
 </html>

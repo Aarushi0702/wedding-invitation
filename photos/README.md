@@ -1,20 +1,18 @@
 # Photos
 
-Put photos in this folder with exactly these names.
+Put photos in this folder with exactly these names. Until a photo is added, a drawn illustration is shown in its place.
 
 | Filename | Where it appears |
 |---|---|
-| `couple.jpg` | Main couple photo (portrait, 4:5) |
-| `bride.jpg` | Bride (portrait, 3:4) |
-| `groom.jpg` | Groom (portrait, 3:4) |
-| `mehendi.jpg` | Mehendi card (landscape, 4:3) |
-| `haldi.jpg` | Haldi card (landscape, 4:3) |
-| `sangeet.jpg` | Sangeet card (landscape, 4:3) |
-| `wedding.jpg` | Wedding card (landscape, 4:3) |
-| `reception.jpg` | Reception card (landscape, 4:3) |
-| `gallery-01 … gallery-20.jpg` | Gallery, shown in number order (portrait, 3:4) |
+| `groom.jpg` | Groom, in the round frame (square, face near the top) |
+| `bride.jpg` | Bride, in the round frame (square, face near the top) |
+| `mehendi.jpg` | Mehendi page of the book (square) |
+| `haldi.jpg` | Haldi page (square) |
+| `engagement.jpg` | Engagement page (square) |
+| `sagan.jpg` | Sagan & Cocktail page (square) |
+| `gallery-01 … gallery-20.jpg` | Photo stack, in number order (portrait, 3:4) |
+| `scene.jpg` | Optional: your own couple picture or GIF on the second screen, replacing the drawn mandap (`scene.gif` works) |
 
 - Use lowercase names; `Bride.JPG` will not be found.
-- `.jpg`, `.jpeg`, `.png` and `.webp` work. iPhone `.heic` photos must be converted to JPG.
-- Every photo is optional; a missing one is simply not shown.
-- Photos are cropped from the centre to the shape shown. Keep each under about 500 KB so the page loads quickly.
+- `.jpg`, `.jpeg`, `.png`, `.webp` and `.gif` work. iPhone `.heic` photos must be converted to JPG.
+- Keep each file under about 500 KB (a few MB at most for a GIF).

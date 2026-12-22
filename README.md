@@ -1,4 +1,4 @@
-# Shubh Aarambh — wedding invitation
+# Shubh Vivah — wedding invitation
 
 A single-page invitation built with plain HTML, CSS and JavaScript. No build step.
 
