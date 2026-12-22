@@ -10,42 +10,34 @@
     {
       "id": "mehendi",
       "name": "Mehendi",
-      "date": "Fri, 12 Feb 2027",
-      "time": "11:00 AM onwards",
       "start": "2027-02-12T11:00:00+05:30",
       "where": "Sharma Residence, Jaipur",
       "dress": "Shades of green",
       "blurb": "Henna, music and happy chatter as love gets written on our hands."
     },
     {
+      "id": "engagement",
+      "name": "Engagement, Sagan & Cocktail Party",
+      "start": "2027-02-12T19:00:00+05:30",
+      "where": "The Grand Ballroom, Royal Heritage Palace",
+      "dress": "Indo-western glam",
+      "blurb": "Two rings, blessings and a sparkling evening of toasts and dancing."
+    },
+    {
       "id": "haldi",
       "name": "Haldi",
-      "date": "Sat, 13 Feb 2027",
-      "time": "10:00 AM onwards",
       "start": "2027-02-13T10:00:00+05:30",
       "where": "Courtyard Lawn, Royal Heritage Palace",
       "dress": "Yellow",
       "blurb": "Turmeric, marigolds and laughter: a golden morning to bless the couple."
     },
     {
-      "id": "engagement",
-      "name": "Engagement",
-      "date": "Sat, 13 Feb 2027",
-      "time": "1:00 PM onwards",
-      "start": "2027-02-13T13:00:00+05:30",
-      "where": "Darbar Hall, Royal Heritage Palace",
-      "dress": "Pastels",
-      "blurb": "Two rings, one promise, and everyone we love to witness it."
-    },
-    {
-      "id": "sagan",
-      "name": "Sagan & Cocktail Party",
-      "date": "Sat, 13 Feb 2027",
-      "time": "7:00 PM onwards",
-      "start": "2027-02-13T19:00:00+05:30",
-      "where": "The Grand Ballroom, Royal Heritage Palace",
-      "dress": "Indo-western glam",
-      "blurb": "Blessings first, then a sparkling evening of toasts and dancing."
+      "id": "wedding",
+      "name": "Wedding Ceremony",
+      "start": "2027-02-14T19:00:00+05:30",
+      "where": "Mandap Lawn, Royal Heritage Palace",
+      "dress": "Traditional",
+      "blurb": "Around the sacred fire, two families become one."
     }
   ],
   "venue": {
@@ -54,5 +46,73 @@
     "mapQuery": "Amer Road, Jaipur"
   },
   "groomFull": "Arjun Mehta",
-  "brideFull": "Ananya Sharma"
+  "brideFull": "Ananya Sharma",
+  "text": {
+    "envelope": {
+      "tap": "tap to reveal",
+      "title": "शुभ विवाह",
+      "verse": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"
+    },
+    "hero": {
+      "caption": "The wedding invitation of",
+      "scroll": "SCROLL"
+    },
+    "letter": {
+      "verse": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+      "invite": "Cordially request the honour of your presence at the wedding celebration of our beloved son",
+      "and": "and",
+      "daughterOf": "Daughter of"
+    },
+    "couple": {
+      "eyebrow": "Getting to Know Us",
+      "title": "Meet The Couple",
+      "subtitle": "Two hearts, one beautiful journey together.",
+      "groomLabel": "The Groom",
+      "brideLabel": "The Bride",
+      "sonOf": "Son of",
+      "daughterOf": "Daughter of"
+    },
+    "saveTheDate": {
+      "eyebrow": "A Little Surprise",
+      "title": "Save The Date",
+      "subtitle": "Behind this seal lies a date that will begin our forever. Tap or pull the seal to discover our special day.",
+      "seal": "PULL",
+      "hint": "Tap to reveal ↓",
+      "banner": "We're getting married",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "married": "We are married! Thank you for your blessings."
+    },
+    "photos": {
+      "eyebrow": "Captured Moments",
+      "title": "Photo Memories",
+      "subtitle": "Every smile, every laugh, every stolen glance, captured forever. Tap the photo or Next.",
+      "next": "Next ›"
+    },
+    "functions": {
+      "eyebrow": "Join The Festivities",
+      "title": "Wedding Functions",
+      "subtitle": "We would love to see you at each one.",
+      "hint": "● Tap the cover to open",
+      "event": "Event",
+      "onwards": "onwards",
+      "dressCode": "Dress code",
+      "directions": "Get Directions ›",
+      "calendar": "Add to Calendar ›",
+      "close": "‹ Close"
+    },
+    "venue": {
+      "eyebrow": "With Love",
+      "title": "Please Join Us",
+      "subtitle": "Your presence and blessings will make our celebration complete.",
+      "directions": "Get Directions ›",
+      "calendar": "Add to Calendar ›"
+    },
+    "footer": {
+      "quote": "“Two souls, one heart, one beautiful journey.”",
+      "thanks": "“Thank You for Being Part of Our Celebration”"
+    }
+  }
 }

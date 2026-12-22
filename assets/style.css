@@ -95,9 +95,8 @@ h1 em{font-size:.5em;font-style:normal;color:var(--gold)}
 .rod{position:relative;z-index:1;height:4.2rem;margin:0 1.4rem;border-radius:.6rem;background:linear-gradient(#b9822c,#fff0c4 28%,#f3d595 55%,#a8741f);box-shadow:0 8px 18px #6a3a1055}
 .rod::before,.rod::after{content:"";position:absolute;top:-.4rem;bottom:-.4rem;width:1.7rem;border-radius:50%/22%;background:repeating-linear-gradient(90deg,#8a5a10 0 3px,#f6d27a 3px 8px,#b9822c 8px 11px)}
 .rod::before{left:-1.3rem}.rod::after{right:-1.3rem}
-.rod.low{height:2.6rem}
-.paper{margin:-.6rem 2rem;overflow:hidden;max-height:3rem;transition:max-height 3.2s cubic-bezier(.45,.05,.3,1);background:linear-gradient(90deg,#f4dcae,#fdf4df 12%,#fdf4df 88%,#f4dcae);border-inline:6px double var(--gilt);box-shadow:0 0 30px #8a5a1033}
-.unrolled .paper{max-height:90rem}
+.rod.low{height:2.6rem;translate:0 calc(-1 * var(--rolled,0px));scale:1 var(--roll,1)}
+.paper{margin:-.6rem 2rem;clip-path:inset(0 -40px var(--rolled,0px) -40px);background:linear-gradient(90deg,#f4dcae,#fdf4df 12%,#fdf4df 88%,#f4dcae);border-inline:6px double var(--gilt);box-shadow:0 0 30px #8a5a1033}
 .ink{padding:2.5rem .7rem;margin:0 .35rem;border-inline:1px solid #b3203c66}
 .ink>*{margin-bottom:.9rem}
 .ganesh.big{width:7rem;height:8.2rem}
@@ -205,3 +204,46 @@ footer{color:var(--maroon);padding-bottom:7rem}
 .reveal{opacity:0;translate:0 40px;transition:opacity 1s,translate 1s}
 .reveal.in{opacity:1;translate:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#petals,#doves{display:none}}
+
+/* Envelope surroundings */
+.side{position:relative;flex:1;min-width:0;overflow:hidden;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%20fill%3D%27%23e2b65a%27%3E%3Cellipse%20cx%3D%2764%27%20cy%3D%27155%27%20rx%3D%272.5%27%20ry%3D%271.0%27%20transform%3D%27rotate%28154%2064%20155%29%27%20opacity%3D%270.61%27/%3E%3Cellipse%20cx%3D%27152%27%20cy%3D%2720%27%20rx%3D%272.7%27%20ry%3D%271.7%27%20transform%3D%27rotate%28120%20152%2020%29%27%20opacity%3D%270.49%27/%3E%3Cellipse%20cx%3D%2763%27%20cy%3D%2753%27%20rx%3D%274.0%27%20ry%3D%271.2%27%20transform%3D%27rotate%28140%2063%2053%29%27%20opacity%3D%270.61%27/%3E%3Cellipse%20cx%3D%27167%27%20cy%3D%27224%27%20rx%3D%271.3%27%20ry%3D%271.4%27%20transform%3D%27rotate%28133%20167%20224%29%27%20opacity%3D%270.56%27/%3E%3Cellipse%20cx%3D%277%27%20cy%3D%27175%27%20rx%3D%273.3%27%20ry%3D%270.8%27%20transform%3D%27rotate%28151%207%20175%29%27%20opacity%3D%270.37%27/%3E%3Cellipse%20cx%3D%27203%27%20cy%3D%2711%27%20rx%3D%273.4%27%20ry%3D%270.9%27%20transform%3D%27rotate%28152%20203%2011%29%27%20opacity%3D%270.75%27/%3E%3Cellipse%20cx%3D%27228%27%20cy%3D%27103%27%20rx%3D%273.1%27%20ry%3D%271.7%27%20transform%3D%27rotate%28101%20228%20103%29%27%20opacity%3D%270.75%27/%3E%3Cellipse%20cx%3D%27151%27%20cy%3D%27117%27%20rx%3D%273.9%27%20ry%3D%270.8%27%20transform%3D%27rotate%2893%20151%20117%29%27%20opacity%3D%270.40%27/%3E%3Cellipse%20cx%3D%2738%27%20cy%3D%27130%27%20rx%3D%271.5%27%20ry%3D%271.8%27%20transform%3D%27rotate%28111%2038%20130%29%27%20opacity%3D%270.78%27/%3E%3Cellipse%20cx%3D%27222%27%20cy%3D%2781%27%20rx%3D%272.1%27%20ry%3D%271.6%27%20transform%3D%27rotate%28146%20222%2081%29%27%20opacity%3D%270.54%27/%3E%3Cellipse%20cx%3D%27153%27%20cy%3D%27108%27%20rx%3D%272.7%27%20ry%3D%271.7%27%20transform%3D%27rotate%28174%20153%20108%29%27%20opacity%3D%270.85%27/%3E%3Cellipse%20cx%3D%2711%27%20cy%3D%27223%27%20rx%3D%271.7%27%20ry%3D%271.3%27%20transform%3D%27rotate%28178%2011%20223%29%27%20opacity%3D%270.44%27/%3E%3Cellipse%20cx%3D%27224%27%20cy%3D%2787%27%20rx%3D%273.9%27%20ry%3D%271.7%27%20transform%3D%27rotate%28145%20224%2087%29%27%20opacity%3D%270.41%27/%3E%3Cellipse%20cx%3D%27171%27%20cy%3D%2758%27%20rx%3D%272.8%27%20ry%3D%271.8%27%20transform%3D%27rotate%2868%20171%2058%29%27%20opacity%3D%270.51%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%27127%27%20rx%3D%273.5%27%20ry%3D%271.8%27%20transform%3D%27rotate%2822%2020%20127%29%27%20opacity%3D%270.54%27/%3E%3Cellipse%20cx%3D%2721%27%20cy%3D%27109%27%20rx%3D%273.7%27%20ry%3D%270.6%27%20transform%3D%27rotate%28109%2021%20109%29%27%20opacity%3D%270.77%27/%3E%3Cellipse%20cx%3D%27227%27%20cy%3D%2734%27%20rx%3D%270.9%27%20ry%3D%271.3%27%20transform%3D%27rotate%2811%20227%2034%29%27%20opacity%3D%270.56%27/%3E%3Cellipse%20cx%3D%27154%27%20cy%3D%2788%27%20rx%3D%272.6%27%20ry%3D%271.7%27%20transform%3D%27rotate%2871%20154%2088%29%27%20opacity%3D%270.63%27/%3E%3Cellipse%20cx%3D%2713%27%20cy%3D%2783%27%20rx%3D%270.8%27%20ry%3D%270.7%27%20transform%3D%27rotate%28137%2013%2083%29%27%20opacity%3D%270.37%27/%3E%3Cellipse%20cx%3D%2754%27%20cy%3D%27108%27%20rx%3D%271.7%27%20ry%3D%270.9%27%20transform%3D%27rotate%28176%2054%20108%29%27%20opacity%3D%270.37%27/%3E%3Cellipse%20cx%3D%27226%27%20cy%3D%2790%27%20rx%3D%271.8%27%20ry%3D%271.8%27%20transform%3D%27rotate%2896%20226%2090%29%27%20opacity%3D%270.56%27/%3E%3Cellipse%20cx%3D%27226%27%20cy%3D%27137%27%20rx%3D%272.0%27%20ry%3D%271.6%27%20transform%3D%27rotate%28174%20226%20137%29%27%20opacity%3D%270.66%27/%3E%3Cellipse%20cx%3D%27162%27%20cy%3D%27244%27%20rx%3D%273.4%27%20ry%3D%270.9%27%20transform%3D%27rotate%28162%20162%20244%29%27%20opacity%3D%270.75%27/%3E%3Cellipse%20cx%3D%2764%27%20cy%3D%27243%27%20rx%3D%271.8%27%20ry%3D%271.8%27%20transform%3D%27rotate%28133%2064%20243%29%27%20opacity%3D%270.52%27/%3E%3Cellipse%20cx%3D%2790%27%20cy%3D%276%27%20rx%3D%273.3%27%20ry%3D%271.8%27%20transform%3D%27rotate%2880%2090%206%29%27%20opacity%3D%270.36%27/%3E%3Cellipse%20cx%3D%27161%27%20cy%3D%27154%27%20rx%3D%272.8%27%20ry%3D%270.7%27%20transform%3D%27rotate%28160%20161%20154%29%27%20opacity%3D%270.53%27/%3E%3Cellipse%20cx%3D%2794%27%20cy%3D%27177%27%20rx%3D%273.7%27%20ry%3D%271.3%27%20transform%3D%27rotate%2871%2094%20177%29%27%20opacity%3D%270.76%27/%3E%3Cellipse%20cx%3D%279%27%20cy%3D%27154%27%20rx%3D%271.0%27%20ry%3D%271.4%27%20transform%3D%27rotate%2894%209%20154%29%27%20opacity%3D%270.49%27/%3E%3Cellipse%20cx%3D%27120%27%20cy%3D%2780%27%20rx%3D%272.7%27%20ry%3D%271.0%27%20transform%3D%27rotate%2893%20120%2080%29%27%20opacity%3D%270.45%27/%3E%3Cellipse%20cx%3D%27198%27%20cy%3D%2798%27%20rx%3D%273.5%27%20ry%3D%270.9%27%20transform%3D%27rotate%2896%20198%2098%29%27%20opacity%3D%270.41%27/%3E%3Cellipse%20cx%3D%27212%27%20cy%3D%2710%27%20rx%3D%273.9%27%20ry%3D%271.4%27%20transform%3D%27rotate%2833%20212%2010%29%27%20opacity%3D%270.52%27/%3E%3Cellipse%20cx%3D%2760%27%20cy%3D%27171%27%20rx%3D%273.4%27%20ry%3D%270.9%27%20transform%3D%27rotate%2847%2060%20171%29%27%20opacity%3D%270.72%27/%3E%3Cellipse%20cx%3D%27170%27%20cy%3D%27182%27%20rx%3D%271.1%27%20ry%3D%271.3%27%20transform%3D%27rotate%2885%20170%20182%29%27%20opacity%3D%270.72%27/%3E%3Cellipse%20cx%3D%2761%27%20cy%3D%27116%27%20rx%3D%273.4%27%20ry%3D%271.8%27%20transform%3D%27rotate%2820%2061%20116%29%27%20opacity%3D%270.54%27/%3E%3Cellipse%20cx%3D%27170%27%20cy%3D%2759%27%20rx%3D%273.6%27%20ry%3D%271.1%27%20transform%3D%27rotate%2857%20170%2059%29%27%20opacity%3D%270.78%27/%3E%3Cellipse%20cx%3D%2712%27%20cy%3D%27139%27%20rx%3D%273.9%27%20ry%3D%271.0%27%20transform%3D%27rotate%28147%2012%20139%29%27%20opacity%3D%270.45%27/%3E%3Cellipse%20cx%3D%2775%27%20cy%3D%2791%27%20rx%3D%273.4%27%20ry%3D%271.4%27%20transform%3D%27rotate%28158%2075%2091%29%27%20opacity%3D%270.54%27/%3E%3Cellipse%20cx%3D%2737%27%20cy%3D%27111%27%20rx%3D%271.7%27%20ry%3D%271.6%27%20transform%3D%27rotate%2869%2037%20111%29%27%20opacity%3D%270.61%27/%3E%3Cellipse%20cx%3D%27166%27%20cy%3D%27110%27%20rx%3D%271.7%27%20ry%3D%271.3%27%20transform%3D%27rotate%289%20166%20110%29%27%20opacity%3D%270.86%27/%3E%3Cellipse%20cx%3D%2743%27%20cy%3D%2755%27%20rx%3D%270.8%27%20ry%3D%271.7%27%20transform%3D%27rotate%28159%2043%2055%29%27%20opacity%3D%270.89%27/%3E%3Cellipse%20cx%3D%27115%27%20cy%3D%27147%27%20rx%3D%273.8%27%20ry%3D%271.7%27%20transform%3D%27rotate%2856%20115%20147%29%27%20opacity%3D%270.37%27/%3E%3Cellipse%20cx%3D%27120%27%20cy%3D%27218%27%20rx%3D%273.2%27%20ry%3D%271.5%27%20transform%3D%27rotate%2873%20120%20218%29%27%20opacity%3D%270.65%27/%3E%3Cellipse%20cx%3D%27231%27%20cy%3D%2762%27%20rx%3D%273.6%27%20ry%3D%271.6%27%20transform%3D%27rotate%2873%20231%2062%29%27%20opacity%3D%270.42%27/%3E%3Cellipse%20cx%3D%2766%27%20cy%3D%2715%27%20rx%3D%270.9%27%20ry%3D%271.6%27%20transform%3D%27rotate%28131%2066%2015%29%27%20opacity%3D%270.86%27/%3E%3Cellipse%20cx%3D%27233%27%20cy%3D%27230%27%20rx%3D%273.7%27%20ry%3D%271.3%27%20transform%3D%27rotate%283%20233%20230%29%27%20opacity%3D%270.61%27/%3E%3Cellipse%20cx%3D%2734%27%20cy%3D%2747%27%20rx%3D%272.4%27%20ry%3D%270.9%27%20transform%3D%27rotate%285%2034%2047%29%27%20opacity%3D%270.64%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.035%20.06%27%20numOctaves%3D%275%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201.1%200%200%200%20-0.45%27/%3E%3C/filter%3E%3Crect%20width%3D%27300%27%20height%3D%27300%27%20filter%3D%27url%28%23f%29%27%20opacity%3D%27.65%27/%3E%3C/svg%3E"),#8c1029}
+.card{flex:none;z-index:1;overflow:hidden}
+.side .vines{position:absolute;top:0;bottom:0;width:min(100%,19rem);opacity:.95}
+.side.l .vines{right:0;transform:scaleX(-1)}
+.side.r .vines{left:0}
+.side .emboss{fill:#d9b266;stroke:#8a6420;filter:drop-shadow(2px 4px 3px #0008)}
+.side .swag{position:absolute;top:-6px;width:min(100%,19rem);aspect-ratio:200/260}
+.side .lamp{width:clamp(2rem,22%,5rem);top:30%;left:auto;right:auto}
+.side.l .swag{left:-4px}
+.side.r .swag{right:-4px;scale:-1 1}
+.side.l .lamp{left:14%}
+.side.r .lamp{right:14%}
+.card .swag{position:absolute;z-index:2;width:34%;aspect-ratio:200/260;pointer-events:none;filter:drop-shadow(0 3px 3px #0002)}
+.swag.tl{top:-4px;left:-4px}
+.swag.tr{top:-4px;right:-4px;scale:-1 1}
+.swag.bl{bottom:-4px;left:-4px;scale:1 -1}
+.swag.br{bottom:-4px;right:-4px;scale:-1 -1}
+.opening .side{opacity:0;transition:opacity .9s .6s}
+
+/* Text from details.json may contain line breaks */
+[data-t]{white-space:pre-line}
+.row span:first-child{max-width:62%}
+
+/* Short screens, such as phones held sideways */
+@media(max-height:520px){
+  #hero{height:auto;min-height:34rem}
+  .card{width:min(100%,88vh)}
+  .tap{top:8%}
+  #open{top:36%;width:32vh}
+  .blessing{top:56%}
+  .blessing h2{font-size:12vh}
+  .blessing p{font-size:4vh}
+}
+@media(max-width:360px){
+  body{font-size:1rem}
+  #count div{width:3.9rem;height:3.9rem}
+  #count{gap:.35rem}
+}
+.row span:last-child{white-space:nowrap}
+.tap{animation-name:tap-glow}
+@keyframes tap-glow{50%{opacity:.7}}

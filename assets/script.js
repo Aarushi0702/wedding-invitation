@@ -34,6 +34,11 @@
   });
   const image = (src, alt) => { const img = new Image(); img.src = src; img.alt = alt; return img; };
 
+  // All wording comes from "text" in details.json; the HTML holds the fallback.
+  const words = key => key.split(".").reduce((o, k) => o?.[k], W.text);
+  $$("[data-t]").forEach(el => { const v = words(el.dataset.t); if (v !== undefined) el.textContent = v; });
+  const say = (key, fallback) => words(`functions.${key}`) ?? fallback;
+
   const target = new Date(W.date);
   const inIndia = opts => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", ...opts }).format(target);
   const values = {
@@ -185,7 +190,7 @@
     const slots = Array.from({ length: 20 }, (_, i) => findPhoto(`gallery-${String(i + 1).padStart(2, "0")}`));
     let photos = (await Promise.all(slots)).filter(Boolean).map((src, i) => () => image(src, `${values.names}, photo ${i + 1}`));
     // Until real photos are added, show the drawn scenes so the stack can be tried.
-    if (!photos.length) photos = ["wedding", "engagement", "haldi", "mehendi", "sagan"].map(id => () => {
+    if (!photos.length) photos = ["wedding", "engagement", "haldi", "mehendi"].map(id => () => {
       const box = make("div", "drawn"); box.innerHTML = Art.eventArt(id); return box;
     });
     const stack = $("#stack");
@@ -208,7 +213,10 @@
   })();
 
   // ---- Book of functions ----
+  const when = (iso, opts) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", ...opts }).format(new Date(iso));
   W.events.forEach(e => {
+    e.date ??= when(e.start, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    e.time ??= `${when(e.start, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase()} ${say("onwards", "onwards")}`;
     const row = make("span", "row");
     row.append(make("span", "", e.name), make("i"), make("span", "", e.date));
     $("#index").append(row);
@@ -227,15 +235,15 @@
     const picture = await art[index];
     const left = make("div", "leaf-page left");
     const photo = make("div", "photo"); photo.append(picture);
-    left.append(make("p", "caps", `Event · ${String(index + 1).padStart(2, "0")}`), photo, make("p", "italic", e.blurb));
+    left.append(make("p", "caps", `${say("event", "Event")} · ${String(index + 1).padStart(2, "0")}`), photo, make("p", "italic", e.blurb));
     const right = make("div", "leaf-page right");
-    const directions = make("a", "btn", "Get Directions ›");
+    const directions = make("a", "btn", say("directions", "Get Directions ›"));
     directions.href = mapSearch(e.mapQuery || W.venue.mapQuery); directions.target = "_blank"; directions.rel = "noopener";
-    const add = make("a", "btn ghost", "Add to Calendar ›");
+    const add = make("a", "btn ghost", say("calendar", "Add to Calendar ›"));
     add.href = calendarLink(`${values.names}: ${e.name}`, new Date(e.start), e.where); add.download = `${e.id}.ics`;
-    const close = make("button", "turn", "‹ Close"); close.type = "button"; close.onclick = () => show(-1);
+    const close = make("button", "turn", say("close", "‹ Close")); close.type = "button"; close.onclick = () => show(-1);
     right.append(make("h3", "", e.name), make("p", "when", e.date), make("p", "", `🕒 ${e.time}`), make("p", "", `📍 ${e.where}`));
-    if (e.dress) right.append(make("p", "italic", `Dress code: ${e.dress}`));
+    if (e.dress) right.append(make("p", "italic", `${say("dressCode", "Dress code")}: ${e.dress}`));
     right.append(directions, add, close);
     return [left, right];
   }
@@ -324,8 +332,19 @@
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12 });
   $$(".reveal").forEach(el => io.observe(el));
-  const unroll = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !document.body.classList.contains("locked")) { $(".royal").classList.add("unrolled"); unroll.disconnect(); }
-  }, { threshold: 0.6 });
-  unroll.observe($(".royal .rod"));
+  // ---- The royal scroll unrolls as the page is scrolled ----
+  const royal = $(".royal"), paper = $(".paper");
+  let queued = false;
+  function unroll() {
+    queued = false;
+    const height = paper.offsetHeight;
+    // The rolled edge stays about three quarters of the way down the screen.
+    const shown = calm ? height : Math.max(30, Math.min(height, innerHeight * .74 - paper.getBoundingClientRect().top));
+    royal.style.setProperty("--rolled", `${height - shown}px`);
+    royal.style.setProperty("--roll", 1 + (height - shown) / height);
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(unroll); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(paper);
 })();

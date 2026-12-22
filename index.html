@@ -13,18 +13,22 @@
 
 <!-- 1. Sealed envelope -->
 <div id="envelope">
+  <div class="side l"><div class="vines" data-art="floralPanel"></div><div class="swag" data-art="corner"></div><div class="lamp" data-art="lantern"></div></div>
   <div class="card">
     <div class="flap bottom"></div><div class="flap left"></div><div class="flap right"></div><div class="flap top"></div><div class="folds" data-art="folds"></div>
     <div class="floral l" data-art="floralPanel"></div><div class="floral r" data-art="floralPanel"></div>
-    <p class="tap">tap to reveal<i class="rule"></i></p>
+    <div class="swag tl" data-art="corner"></div><div class="swag tr" data-art="corner"></div>
+    <div class="swag bl" data-art="corner"></div><div class="swag br" data-art="corner"></div>
+    <p class="tap"><span data-t="envelope.tap">tap to reveal</span><i class="rule"></i></p>
     <button id="open" type="button" aria-label="Open the invitation"></button>
     <div class="blessing" lang="sa">
       <i class="rule"></i>
-      <h2>शुभ विवाह</h2>
-      <p>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+      <h2 data-t="envelope.title">शुभ विवाह</h2>
+      <p data-t="envelope.verse">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
       <i class="rule"></i>
     </div>
   </div>
+  <div class="side r"><div class="vines" data-art="floralPanel"></div><div class="swag" data-art="corner"></div><div class="lamp" data-art="lantern"></div></div>
 </div>
 
 <div id="petals" aria-hidden="true"></div>
@@ -40,11 +44,11 @@
     <div id="doves" aria-hidden="true"></div>
     <header>
       <div class="ganesh" data-art="ganesha"></div>
-      <p class="caps">The wedding invitation of</p>
+      <p class="caps" data-t="hero.caption">The wedding invitation of</p>
       <h1><span data-f="groomFull"></span><em>&amp;</em><span data-f="brideFull"></span></h1>
     </header>
     <div class="stage"><div id="mandap" data-art="mandap"></div><img class="custom" data-photo="scene" alt="" hidden></div>
-    <p class="scroll-cue">SCROLL<b>⌄</b></p>
+    <p class="scroll-cue"><span data-t="hero.scroll">SCROLL</span><b>⌄</b></p>
     <div class="torn bottom"></div>
   </section>
 
@@ -54,11 +58,11 @@
       <div class="rod"></div>
       <div class="paper"><div class="ink">
         <div class="ganesh big" data-art="ganesha"></div>
-        <p class="shloka" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+        <p class="shloka" lang="sa" data-t="letter.verse">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ,<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
         <p class="parents" data-f="groomParents"></p>
-        <p class="italic">Cordially request the honour of your presence at the wedding celebration of our beloved son</p>
-        <h3 data-f="groomFull"></h3><p class="script and">and</p><h3 data-f="brideFull"></h3>
-        <p class="serif">Daughter of</p>
+        <p class="italic" data-t="letter.invite">Cordially request the honour of your presence at the wedding celebration of our beloved son</p>
+        <h3 data-f="groomFull"></h3><p class="script and" data-t="letter.and">and</p><h3 data-f="brideFull"></h3>
+        <p class="serif" data-t="letter.daughterOf">Daughter of</p>
         <p class="parents" data-f="brideParents"></p>
         <p class="italic" data-f="dateText"></p>
         <p class="serif" data-f="venueLine"></p>
@@ -71,18 +75,18 @@
   <section class="damask" id="couple">
     <div class="hang l" data-art="corner"></div><div class="hang r" data-art="corner"></div>
     <div class="title reveal">
-      <p class="script">Getting to Know Us</p><h2>Meet The Couple</h2>
-      <p>Two hearts, one beautiful journey together.</p><p class="tag" data-f="hashtag"></p>
+      <p class="script" data-t="couple.eyebrow">Getting to Know Us</p><h2 data-t="couple.title">Meet The Couple</h2>
+      <p data-t="couple.subtitle">Two hearts, one beautiful journey together.</p><p class="tag" data-f="hashtag"></p>
     </div>
     <div class="pair">
       <article class="reveal">
         <div class="frame"><div class="pic" data-portrait="groom"></div><div class="ring" data-art="frame"></div></div>
-        <p class="caps gold">The Groom</p><h3 data-f="groomFull"></h3><p>Son of <span data-f="groomParents"></span></p>
+        <p class="caps gold" data-t="couple.groomLabel">The Groom</p><h3 data-f="groomFull"></h3><p><span data-t="couple.sonOf">Son of</span> <span data-f="groomParents"></span></p>
       </article>
       <span class="bloom">✿</span>
       <article class="reveal">
         <div class="frame"><div class="pic" data-portrait="bride"></div><div class="ring" data-art="frame"></div></div>
-        <p class="caps gold">The Bride</p><h3 data-f="brideFull"></h3><p>Daughter of <span data-f="brideParents"></span></p>
+        <p class="caps gold" data-t="couple.brideLabel">The Bride</p><h3 data-f="brideFull"></h3><p><span data-t="couple.daughterOf">Daughter of</span> <span data-f="brideParents"></span></p>
       </article>
     </div>
   </section>
@@ -91,23 +95,23 @@
   <section class="handmade" id="save">
     <div class="torn top"></div>
     <div class="title light reveal">
-      <p class="script">A Little Surprise</p><h2>Save The Date</h2>
-      <p>Behind this seal lies a date that will begin our forever. Tap or pull the seal to discover our special day.</p>
+      <p class="script" data-t="saveTheDate.eyebrow">A Little Surprise</p><h2 data-t="saveTheDate.title">Save The Date</h2>
+      <p data-t="saveTheDate.subtitle">Behind this seal lies a date that will begin our forever. Tap or pull the seal to discover our special day.</p>
     </div>
     <div id="vault" class="reveal">
       <div class="shut">
         <span class="cord"></span>
-        <button id="pull" type="button">❀<b>PULL</b>❀</button>
-        <p class="caps gold">Tap to reveal ↓</p>
+        <button id="pull" type="button">❀<b data-t="saveTheDate.seal">PULL</b>❀</button>
+        <p class="caps gold" data-t="saveTheDate.hint">Tap to reveal ↓</p>
       </div>
       <div class="open" hidden>
-        <p class="party">🎉</p><p class="caps">We're getting married</p>
+        <p class="party">🎉</p><p class="caps" data-t="saveTheDate.banner">We're getting married</p>
         <p class="bigdate" data-f="shortDate"></p><p data-f="time"></p>
         <div id="count">
-          <div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div>
-          <div><b id="m">0</b><span>Minutes</span></div><div><b id="s">0</b><span>Seconds</span></div>
+          <div><b id="d">0</b><span data-t="saveTheDate.days">Days</span></div><div><b id="h">0</b><span data-t="saveTheDate.hours">Hours</span></div>
+          <div><b id="m">0</b><span data-t="saveTheDate.minutes">Minutes</span></div><div><b id="s">0</b><span data-t="saveTheDate.seconds">Seconds</span></div>
         </div>
-        <p id="married" hidden>We are married! Thank you for your blessings.</p>
+        <p id="married" hidden data-t="saveTheDate.married">We are married! Thank you for your blessings.</p>
       </div>
     </div>
     <div class="torn bottom"></div>
@@ -116,26 +120,26 @@
   <!-- 6. Photo stack -->
   <section class="damask" id="memories">
     <div class="title reveal">
-      <p class="script">Captured Moments</p><h2>Photo Memories</h2>
-      <p>Every smile, every laugh, every stolen glance, captured forever. Tap the photo or Next.</p>
+      <p class="script" data-t="photos.eyebrow">Captured Moments</p><h2 data-t="photos.title">Photo Memories</h2>
+      <p data-t="photos.subtitle">Every smile, every laugh, every stolen glance, captured forever. Tap the photo or Next.</p>
     </div>
     <div class="album">
       <div class="lights a"></div><div class="lights b"></div>
       <button id="stack" type="button" aria-label="Show the next photo"></button>
     </div>
     <p id="counter"></p>
-    <button id="photo-next" class="btn ghost" type="button">Next ›</button>
+    <button id="photo-next" class="btn ghost" type="button" data-t="photos.next">Next ›</button>
   </section>
 
   <!-- 7. Book of functions -->
   <section class="damask" id="functions">
-    <div class="title reveal"><p class="script">Join The Festivities</p><h2>Wedding Functions</h2></div>
+    <div class="title reveal"><p class="script" data-t="functions.eyebrow">Join The Festivities</p><h2 data-t="functions.title">Wedding Functions</h2></div>
     <div id="book">
       <button id="cover" type="button">
         <span class="ganesh" data-art="ganesha"></span>
-        <span class="cover-title">Wedding Functions</span><span>We would love to see you at each one.</span>
+        <span class="cover-title" data-t="functions.title">Wedding Functions</span><span data-t="functions.subtitle">We would love to see you at each one.</span>
         <span id="index"></span>
-        <span class="hint">● Tap the cover to open</span>
+        <span class="hint" data-t="functions.hint">● Tap the cover to open</span>
       </button>
       <div id="spread" hidden></div>
     </div>
@@ -144,22 +148,22 @@
 
   <!-- 8. Venue -->
   <section class="damask" id="venue">
-    <div class="title reveal"><p class="script">With Love</p><h2>Please Join Us</h2><p>Your presence and blessings will make our celebration complete.</p></div>
+    <div class="title reveal"><p class="script" data-t="venue.eyebrow">With Love</p><h2 data-t="venue.title">Please Join Us</h2><p data-t="venue.subtitle">Your presence and blessings will make our celebration complete.</p></div>
     <div class="venue-card reveal">
       <p class="pin">📍</p><h3 data-f="venueName"></h3><p data-f="venueAddress"></p>
       <p class="caps gold" data-f="dateText"></p>
       <iframe id="map" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <a class="btn" id="directions" target="_blank" rel="noopener">Get Directions ›</a>
-      <a class="btn ghost" id="calendar" download="wedding.ics">Add to Calendar ›</a>
+      <a class="btn" id="directions" target="_blank" rel="noopener" data-t="venue.directions">Get Directions ›</a>
+      <a class="btn ghost" id="calendar" download="wedding.ics" data-t="venue.calendar">Add to Calendar ›</a>
     </div>
   </section>
 
   <!-- 9. Thank you -->
   <footer class="damask">
-    <p class="quote reveal">“Two souls, one heart, one beautiful journey.”</p>
+    <p class="quote reveal" data-t="footer.quote">“Two souls, one heart, one beautiful journey.”</p>
     <div id="monogram" class="reveal"></div>
     <h3 data-f="names"></h3>
-    <p class="thanks">“Thank You for Being Part of Our Celebration”</p>
+    <p class="thanks" data-t="footer.thanks">“Thank You for Being Part of Our Celebration”</p>
     <p data-f="shortDate"></p><p data-f="venueLine"></p>
   </footer>
 </main>
