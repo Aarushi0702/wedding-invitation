@@ -1,6 +1,28 @@
-(() => {
-  const W = window.WEDDING;
+(async () => {
   const $ = s => document.querySelector(s);
+  let W;
+  try {
+    const res = await fetch("details.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    W = await res.json();
+  } catch (err) {
+    $("#open small").textContent = "Error";
+    console.error("Could not load details.json:", err);
+    return;
+  }
+
+  // A photo appears only if a file with its name exists in photos/.
+  const extensions = ["jpg", "jpeg", "png", "webp"];
+  function loadPhoto(img, name, onFound, i = 0) {
+    if (i === extensions.length) return;
+    const src = `photos/${name}.${extensions[i]}`;
+    const probe = new Image();
+    probe.onload = () => { img.src = src; img.hidden = false; if (onFound) onFound(); };
+    probe.onerror = () => loadPhoto(img, name, onFound, i + 1);
+    probe.src = src;
+  }
+  document.querySelectorAll("[data-photo]").forEach(img => loadPhoto(img, img.dataset.photo));
+
   const target = new Date(W.date);
   const values = {
     ...W,
@@ -20,17 +42,20 @@
   };
   W.events.forEach(e => {
     const li = document.createElement("li");
-    li.append(make("div", e.icon, "icon"), make("h3", e.name), make("p", e.when), make("p", e.where), make("small", `Dress code: ${e.dress}`));
+    const pic = make("img", "", "event-photo");
+    pic.alt = e.name; pic.hidden = true;
+    loadPhoto(pic, e.id);
+    li.append(pic, make("div", e.icon, "icon"), make("h3", e.name), make("p", e.when), make("p", e.where), make("small", `Dress code: ${e.dress}`));
     $("#events").append(li);
   });
 
-  if (W.photos.length) {
-    $("#gallery").hidden = false;
-    W.photos.forEach((src, i) => {
-      const img = new Image();
-      img.src = src; img.alt = `${W.bride} and ${W.groom}, photo ${i + 1}`; img.loading = "lazy";
-      $("#photos").append(img);
-    });
+  // Gallery slots are created up front so that photos keep their number order.
+  for (let i = 1; i <= 20; i++) {
+    const n = String(i).padStart(2, "0");
+    const img = document.createElement("img");
+    img.alt = `${W.bride} and ${W.groom}, photo ${i}`; img.hidden = true;
+    $("#photos").append(img);
+    loadPhoto(img, `gallery-${n}`, () => $("#gallery").hidden = false);
   }
 
   const q = encodeURIComponent(W.venue.mapQuery);
@@ -58,19 +83,22 @@
   }
   tick(); setInterval(tick, 1000);
 
-  const audio = W.music ? new Audio(W.music) : null;
-  if (audio) {
-    audio.loop = true;
-    audio.onplay = () => $("#music").textContent = "❚❚";
-    audio.onpause = () => $("#music").textContent = "♫";
-    $("#music").onclick = () => audio.paused ? audio.play() : audio.pause();
-  }
+  let hasSong = true, opened = false;
+  const audio = new Audio();
+  audio.loop = true;
+  audio.onerror = () => { hasSong = false; $("#music").hidden = true; };
+  audio.onloadedmetadata = () => { if (opened) $("#music").hidden = false; };
+  audio.onplay = () => $("#music").textContent = "❚❚";
+  audio.onpause = () => $("#music").textContent = "♫";
+  audio.src = "mp3/song.mp3";
+  $("#music").onclick = () => audio.paused ? audio.play() : audio.pause();
 
   $("#open").onclick = () => {
     $("#doors").classList.add("opening");
     document.body.classList.remove("locked");
     setTimeout(() => $("#doors").remove(), 1700);
-    if (audio) { $("#music").hidden = false; audio.play().catch(() => {}); }
+    opened = true;
+    if (hasSong) { $("#music").hidden = audio.readyState === 0; audio.play().catch(() => {}); }
     const colours = ["#e8703a", "#f4b223", "#c8334f", "#f08ca0"];
     for (let i = 0; i < 22; i++) {
       const p = document.createElement("i");
